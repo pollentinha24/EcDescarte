@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDescarte - UNIPAR Francisco Beltrão</title>
+    <link rel="stylesheet" href="ecodescarte.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDummy"></script>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='100' fill='%23006B3F'/%3E%3Cpath d='M70 120 Q80 100 100 95 Q120 100 130 120' stroke='white' stroke-width='4' fill='none'/%3E%3Cpath d='M75 110 Q85 95 100 90 Q115 95 125 110' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E" alt="EcoDescarte Logo" class="logo">
+                <div class="logo-text">
+                    <h1>EcoDescarte</h1>
+                    <p>UNIPAR - Francisco Beltrão</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link">Início</a>
+                <a href="#info" class="nav-link">Informações</a>
+                <a href="#statistics" class="nav-link">Estatísticas</a>
+                <a href="#quiz" class="nav-link">Quiz</a>
+                <a href="#map" class="nav-link">Pontos de Coleta</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Lixo Eletrônico e Pilhas: O Desafio do Descarte Correto</h1>
+            <p>Projeto de Extensão Universitária focado em conscientização e soluções práticas para o descarte seguro de resíduos eletrônicos.</p>
+            <button class="cta-button" onclick="document.getElementById('info').scrollIntoView({behavior: 'smooth'})">Saiba Mais</button>
+        </div>
+    </section>
+
+    <!-- Information Section -->
+    <section id="info" class="info-section">
+        <div class="container">
+            <h2>Por Que o Descarte Correto é Importante?</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="card-icon">⚠️</div>
+                    <h3>Contaminação do Solo</h3>
+                    <p>Produtos eletrônicos contêm metais pesados como chumbo, mercúrio e cádmio que contaminam o solo e a água subterrânea.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon">🌍</div>
+                    <h3>Impacto Ambiental</h3>
+                    <p>O descarte inadequado libera gases de efeito estufa e contribui para o aquecimento global e mudanças climáticas.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon">💰</div>
+                    <h3>Economia Circular</h3>
+                    <p>Materiais como ouro, prata e cobre podem ser recuperados e reutilizados, economizando recursos naturais.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon">🏥</div>
+                    <h3>Saúde Pública</h3>
+                    <p>Exposição a substâncias tóxicas causa problemas respiratórios, neurológicos e câncer em comunidades próximas a lixões.</p>
+                </div>
+            </div>
+
+            <div class="problems-section">
+                <h3>Problemas Causados pelo Lixo Eletrônico</h3>
+                <ul class="problems-list">
+                    <li><strong>Contaminação de Água:</strong> Metais pesados infiltram-se em aquíferos, afetando comunidades inteiras.</li>
+                    <li><strong>Poluição do Ar:</strong> Queimação inadequada libera dioxinas e furanos, gases extremamente tóxicos.</li>
+                    <li><strong>Perda de Biodiversidade:</strong> Ecossistemas são destruídos pela contaminação ambiental.</li>
+                    <li><strong>Saúde de Catadores:</strong> Pessoas que trabalham em lixões sofrem com exposição direta a materiais tóxicos.</li>
+                    <li><strong>Desperdício de Recursos:</strong> Materiais valiosos são perdidos em vez de serem reciclados.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="statistics-section">
+        <div class="container">
+            <h2>Estatísticas Importantes</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>2,4 Milhões</h3>
+                    <p>Toneladas de lixo eletrônico geradas anualmente no Brasil</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>5º Lugar</h3>
+                    <p>Brasil é o 5º país que mais gera lixo eletrônico no mundo</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Apenas 3%</h3>
+                    <p>Percentual de lixo eletrônico corretamente descartado no Brasil</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>85%</h3>
+                    <p>De brasileiros têm eletrônicos antigos acumulados em casa</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>17%</h3>
+                    <p>Meta de coleta para 2025 no Brasil</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>6.250+</h3>
+                    <p>Pontos de entrega voluntária espalhados pelo país</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Composição do Lixo Eletrônico</h3>
+                <canvas id="compositionChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Metais Presentes em Eletrônicos</h3>
+                <canvas id="metalsChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <h2>Quiz Interativo: Teste Seus Conhecimentos</h2>
+            
+            <div id="quiz-container" class="quiz-container">
+                <div id="quiz-content"></div>
+                <div id="quiz-result" class="quiz-result" style="display: none;">
+                    <h3>Resultado Final</h3>
+                    <p id="result-text"></p>
+                    <button class="cta-button" onclick="restartQuiz()">Fazer Quiz Novamente</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="map-section">
+        <div class="container">
+            <h2>Pontos de Coleta em Francisco Beltrão</h2>
+            
+            <div class="map-container">
+                <div id="map" style="width: 100%; height: 500px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"></div>
+            </div>
+
+            <div class="collection-points">
+                <h3>Locais de Coleta</h3>
+                <div class="points-grid">
+                    <div class="point-card">
+                        <h4>Secretaria de Meio Ambiente</h4>
+                        <p><strong>Endereço:</strong> R. Octaviano Teixeira dos Santos, 1000 - Centro</p>
+                        <p><strong>Horário:</strong> 08:00h - 12:00h / 13:30h - 16:00h</p>
+                        <p><strong>Aceita:</strong> Pilhas, baterias, eletrônicos diversos</p>
+                    </div>
+
+                    <div class="point-card">
+                        <h4>Calçadão Central</h4>
+                        <p><strong>Endereço:</strong> Centro de Francisco Beltrão</p>
+                        <p><strong>Horário:</strong> Sexta 08h-17h / Sábado 08h-12h (Coletas Periódicas)</p>
+                        <p><strong>Aceita:</strong> TVs, computadores, celulares, impressoras</p>
+                    </div>
+
+                    <div class="point-card">
+                        <h4>Green Eletron - Pontos de Entrega</h4>
+                        <p><strong>Endereço:</strong> Diversos locais na cidade</p>
+                        <p><strong>Horário:</strong> Conforme estabelecimento</p>
+                        <p><strong>Aceita:</strong> Notebooks, tablets, acessórios eletrônicos</p>
+                    </div>
+
+                    <div class="point-card">
+                        <h4>UNIPAR - Francisco Beltrão</h4>
+                        <p><strong>Endereço:</strong> Campus UNIPAR</p>
+                        <p><strong>Horário:</strong> Horário comercial</p>
+                        <p><strong>Aceita:</strong> Pilhas e equipamentos eletrônicos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>EcoDescarte</h4>
+                    <p>Projeto de Extensão Universitária da UNIPAR focado em conscientização ambiental.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>Email: ecodescarte@unipar.br</p>
+                    <p>Telefone: (46) 3220-2000</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <p>
+                        <a href="#" class="social-link">Facebook</a> | 
+                        <a href="#" class="social-link">Instagram</a> | 
+                        <a href="#" class="social-link">LinkedIn</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 EcoDescarte - UNIPAR Francisco Beltrão. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="ecodescarte.js"></script>
+</body>
+</html>
